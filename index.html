@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEXO - عالمك الاجتماعي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10121b;color:white;font-family:Arial,sans-serif}
+header{background:#191d2b;padding:18px;text-align:center;font-size:28px;font-weight:bold;color:#7c83ff}
+main{max-width:650px;margin:auto;padding:15px}
+h2{text-align:center}
+.card{background:#1c2030;padding:18px;border-radius:14px;margin:15px 0}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:0;border-radius:9px;background:#30364a;color:white}
+button{background:#777dff;color:white;border:0;padding:12px 20px;border-radius:9px;cursor:pointer}
+.post{background:#252a3d;padding:15px;border-radius:12px;margin-top:12px}
+nav{display:flex;justify-content:space-around;background:#191d2b;padding:15px;position:sticky;bottom:0}
+</style>
+</head>
+<body>
+<header>VEXO</header>
+<main>
+<h2>أهلاً بك في عالم VEXO</h2>
+<div class="card">
+<h3>إنشاء حساب / تسجيل الدخول</h3>
+<input id="name" placeholder="اسمك">
+<button onclick="login()">دخول</button>
+<p id="welcome"></p>
+</div>
+<div class="card">
+<h3>اكتب منشورك</h3>
+<textarea id="postText" placeholder="بماذا تفكر؟"></textarea>
+<button onclick="addPost()">نشر</button>
+</div>
+<div id="posts"></div>
+</main>
+<nav>
+<span>الرئيسية</span>
+<span>الأصدقاء</span>
+<span>الملف الشخصي</span>
+</nav>
+<script>
+function login(){
+let n=document.getElementById('name').value.trim();
+if(!n)return alert('اكتب اسمك');
+localStorage.setItem('vexoName',n);
+document.getElementById('welcome').innerText='أهلاً بك يا '+n;
+}
+function addPost(){
+let t=document.getElementById('postText').value.trim();
+if(!t)return;
+let d=document.createElement('div');
+d.className='post';
+d.innerText=(localStorage.getItem('vexoName')||'زائر')+' : '+t;
+document.getElementById('posts').prepend(d);
+document.getElementById('postText').value='';
+}
+</script>
+</body>
+</html>
